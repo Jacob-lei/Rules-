@@ -1,0 +1,8 @@
+#!name=倒班助手去开屏广告
+#!desc=拦截倒班助手开屏广告（adxvip / adworker 广告平台）
+#!author=凡尘ᴹᴼᴿᵀᴬᴸ
+
+[Rule]
+DOMAIN-SUFFIX,adxvip.com,REJECT
+DOMAIN-SUFFIX,adworker.top,REJECT
+DOMAIN-SUFFIX,divms.cn,REJECT

@@ -1,0 +1,26 @@
+#!name=两步路户外助手去广告
+#!desc=移除开屏广告、弹窗广告，精简我的页面。
+#!author=可莉
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/2bulu.png
+
+[Rule]
+DOMAIN-SUFFIX,admobile.top,REJECT
+DOMAIN-SUFFIX,guangshiting.top,REJECT
+DOMAIN-SUFFIX,zhitouads.com,REJECT
+DOMAIN-SUFFIX,vipliangmei.com,REJECT
+DOMAIN-SUFFIX,roiplusad.com,REJECT
+DOMAIN-SUFFIX,adtrack.qianwen.com,REJECT
+DOMAIN-SUFFIX,medproad.com,REJECT
+DOMAIN-SUFFIX,funlinkads.com,REJECT
+DOMAIN-SUFFIX,buluken.com,REJECT
+
+[URL Rewrite]
+(?i)^https://helper\.2bulu\.com/(getAppEntranceConfig|search/searchHotKeyList|promote/getAppUserModule|proSpecial/allData)\? - reject-dict
+(?i)^https://helper\.2bulu\.com/(getSplash|getPopInfo|saveSplashFrequencyStatistics|promote/list|greenPea/queryTasks|outing/reqFoundNewList|outing/reqIndex) - reject-dict
+(?i)^https://helper\.2bulu\.com/(v9/)?advert/.*\? - reject-dict
+(?i)^https://helper\.2bulu\.com/adConfig/.*\? - reject-dict
+(?i)^https://helper\.2bulu\.com/getFreeAdDuration\? - reject-dict
+
+[MITM]
+hostname = %APPEND% helper.2bulu.com
