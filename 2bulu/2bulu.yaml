@@ -53,7 +53,7 @@
 #    但咱们原有的 reject-dict/通配已经拦住，保持不动。墨鱼版里 vip/message 那条是注释掉的，未启用。
 name: "两步路户外助手去广告"
 description: "移除开屏广告、弹窗广告，精简我的页面。"
-author: "可莉"
+author: "凡尘"
 homepage: "https://hub.kelee.one"
 open_url: "https://apps.apple.com/app/id646277024"
 icon: "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/2bulu.png"
