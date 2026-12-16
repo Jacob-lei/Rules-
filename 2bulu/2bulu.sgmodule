@@ -4,6 +4,8 @@
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/2bulu.png
 
+# 2026-12-16 合并墨鱼两步路净化 V1.0.3，与 Egern 版 2bulu.yaml 保持一致
+
 [Rule]
 DOMAIN-SUFFIX,admobile.top,REJECT
 DOMAIN-SUFFIX,guangshiting.top,REJECT
@@ -14,13 +16,83 @@ DOMAIN-SUFFIX,adtrack.qianwen.com,REJECT
 DOMAIN-SUFFIX,medproad.com,REJECT
 DOMAIN-SUFFIX,funlinkads.com,REJECT
 DOMAIN-SUFFIX,buluken.com,REJECT
+DOMAIN,mi.gdt.qq.com,REJECT
+DOMAIN,ada.baidu.com,REJECT
+DOMAIN,aden.baidu.com,REJECT
+DOMAIN,cpro.baidustatic.com,REJECT
+DOMAIN,cpu-openapi.baidu.com,REJECT
+DOMAIN,mobads-pre-config.bj.bcebos.com,REJECT
+DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT
+DOMAIN,mobads.baidu.com,REJECT
+DOMAIN,render-server.cdn.bcebos.com,REJECT
+DOMAIN,wn.pos.baidu.com,REJECT
+DOMAIN,dsp-x.jd.com,REJECT
+DOMAIN,janapi.jd.com,REJECT
+DOMAIN,api-htp.beizi.biz,REJECT
+DOMAIN,api.htp.ad-scope.com.cn,REJECT
+DOMAIN,pic.feedsads.cn,REJECT
+DOMAIN,sdk-api.adn-plus.com.cn,REJECT
+DOMAIN,g.fancyapi.com,REJECT
+DOMAIN,lets.fancyapi.com,REJECT
+DOMAIN,lftxali.fancyapi.com,REJECT
+DOMAIN,mpcfg.fancydsp.com,REJECT
+DOMAIN,static.fancyapi.com,REJECT
+DOMAIN,t2.fancyapi.com,REJECT
+DOMAIN,aa.birdgesdk.com,REJECT
+DOMAIN,adx-bj.anythinktech.com,REJECT
+DOMAIN,adxtk.anythinktech.com,REJECT
+DOMAIN,api.bridgeoos.com,REJECT
+DOMAIN,api.anythinktech.com,REJECT
+DOMAIN,apiv4.anythinktech.com,REJECT
+DOMAIN,cn-adx.anythinktech.com,REJECT
+DOMAIN,cn-adxtk.anythinktech.com,REJECT
+DOMAIN,cn-da.anythinktech.com,REJECT
+DOMAIN,cn-tk.anythinktech.com,REJECT
+DOMAIN,datk.anythinktech.com,REJECT
+DOMAIN,img.anythinktech.com,REJECT
+DOMAIN,mores.anythinktech.com,REJECT
+DOMAIN,mores.toponad.com,REJECT
+DOMAIN,pitk.birdgesdk.com,REJECT
+DOMAIN,ssapi.anythinktech.com,REJECT
+DOMAIN,tk.anythinktech.com,REJECT
+DOMAIN,tkda.anythinktech.com,REJECT
+DOMAIN,ujoy.anythinktech.com,REJECT
+DOMAIN,api.shanghailingye.cn,REJECT
+DOMAIN,jt-sdk-ios.oss-cn-beijing.aliyuncs.com,REJECT
+DOMAIN,adx-cfg-u1.ubixioe.com,REJECT
+DOMAIN,adx-data-u1.ubixioe.com,REJECT
+DOMAIN,entry-su1.ubixioe.com,REJECT
+DOMAIN,sdk-cfg.adx.adwangmai.com,REJECT
+DOMAIN,sdk.adx.adwangmai.com,REJECT
+DOMAIN,static.adwangmai.com,REJECT
+DOMAIN,tstatic.66mobi.com,REJECT
+DOMAIN,creative.bxsnews.com,REJECT
+DOMAIN,game.wxcjgg.cn,REJECT
+DOMAIN,games.wxcjgg.cn,REJECT
+DOMAIN,dsp.ads.umeng.com,REJECT
+DOMAIN,de.ad.gameley.com,REJECT
+DOMAIN,oss.cdn.adintl.cn,REJECT
+DOMAIN,sdk.zhangyuyidong.cn,REJECT
+DOMAIN,sdk6.zhangyuyidong.cn,REJECT
+DOMAIN,sdkcfg.adintl.cn,REJECT
+DOMAIN,sdk.1rtb.net,REJECT
+DOMAIN,sdk.tianmu.mobi,REJECT
+DOMAIN,cdn-adn-https-new.mtgglobals.com,REJECT
+DOMAIN,d1tru86qrby720.cloudfront.net,REJECT
 
 [URL Rewrite]
-(?i)^https://helper\.2bulu\.com/(getAppEntranceConfig|search/searchHotKeyList|promote/getAppUserModule|proSpecial/allData)\? - reject-dict
+(?i)^https://helper\.2bulu\.com/(search/searchHotKeyList|proSpecial/allData)\? - reject-dict
 (?i)^https://helper\.2bulu\.com/(getSplash|getPopInfo|saveSplashFrequencyStatistics|promote/list|greenPea/queryTasks|outing/reqFoundNewList|outing/reqIndex) - reject-dict
 (?i)^https://helper\.2bulu\.com/(v9/)?advert/.*\? - reject-dict
 (?i)^https://helper\.2bulu\.com/adConfig/.*\? - reject-dict
 (?i)^https://helper\.2bulu\.com/getFreeAdDuration\? - reject-dict
 
+[Body Rewrite]
+http-response-jq ^https://helper\.2bulu\.com/getAppEntranceConfig if (.configData? | type) == "string" then .configData |= (fromjson | del(.adPlatform, .adsConfig, .adIntertitialShowType, .adIntertitialDisplayedLimit, .adIntertitialDayDisplayedMaxCount, .adSplashShowTypeWhenHotStart, .showMeBaiHeAdView, .od_adsType) | tojson) else . end
+http-response-jq ^https://helper\.2bulu\.com/promote/getAppUserModule if (.data? | type) == "array" then .data |= map(select((.sort? != 2) and (.name? != "我的小程序"))) else . end
+http-response-jq ^https://helper\.2bulu\.com/v\d+(?:\.\d+)*/home/getNavigationBar if (.data.columns? | type) == "array" then .data.columns |= map(select((.pageType? != 6) and (.pageType? != 7))) else . end
+http-response-jq ^https://shop45920354\.youzan\.com/wscshop/shopad/current-ad\.json .data = null
+http-response-jq ^https://shop45920354\.m\.youzan\.com/wscshop/shopad/pop-config-with-keys\.json if (.data? | type) == "array" then .data |= map(select(.popType? != "pop_ad")) else . end
+
 [MITM]
-hostname = %APPEND% helper.2bulu.com
+hostname = %APPEND% helper.2bulu.com, shop45920354.youzan.com, shop45920354.m.youzan.com
