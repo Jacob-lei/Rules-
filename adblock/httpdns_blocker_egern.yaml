@@ -2,6 +2,7 @@
 
 name: "HTTPDNS拦截器"
 description: "拦截常见 HTTPDNS 服务，让请求回落到常规 DNS；去广告模块的依赖，建议置于顶部。"
+author: "凡尘ᴹᴼᴿᵀᴬᴸ"
 icon: "https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/HTTPDNS.png"
 
 rules:
